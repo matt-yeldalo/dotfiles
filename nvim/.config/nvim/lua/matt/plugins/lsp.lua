@@ -98,6 +98,8 @@ return {
       end
     end
 
+    local vue_language_server_path = '/home/matt/.local/share/nvm/v24.10.0/lib/node_modules/@vue/language-server'
+
     local servers = {
       rust_analyzer = {
         check = {
@@ -123,10 +125,24 @@ return {
         root_dir = root_pattern('package.json', '.git'),
       },
       ts_ls = {
-        filetypes = { 'typescript', 'typescriptreact', 'typescript.tsx', 'javascript', 'javascriptreact', 'javascript.jsx' },
+        init_options = {
+          plugins = {
+            {
+              name = '@vue/typescript-plugin',
+              location = vue_language_server_path,
+              languages = { 'vue' },
+            },
+          },
+        },
+        filetypes = { 'typescript', 'vue', 'typescriptreact', 'typescript.tsx', 'javascript', 'javascriptreact', 'javascript.jsx' },
         cmd = { 'typescript-language-server', '--stdio' },
         root_dir = root_pattern('tsconfig.json', 'jsconfig.json', 'package.json'),
         single_file_support = false,
+      },
+      vue_ls = {
+        filetypes = { 'vue' },
+        cmd = { 'vue-language-server', '--stdio' },
+        root_dir = root_pattern('package.json', '.git'),
       },
       lua_ls = {
         filetypes = { 'lua' },

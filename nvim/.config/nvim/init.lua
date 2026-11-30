@@ -67,6 +67,7 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.treesitter.start(args.buf, 'jserb')
   end,
 })
+
 vim.treesitter.language.register('markdown', 'octo')
 
 vim.api.nvim_create_autocmd('FileType', {
@@ -87,6 +88,7 @@ vim.api.nvim_create_autocmd('FileType', {
     'vimdoc',
     'ruby',
     'embedded_template',
+    'vue',
     'eruby',
     'jserb',
     'javascript',
