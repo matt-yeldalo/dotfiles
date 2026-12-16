@@ -1,0 +1,21 @@
+# Customize built-in date styling
+[dates]
+date = { fg = "cyan" }
+
+# Highlight Rails-specific keywords
+[[keywords]]
+words = ["Started", "Processing by", "Completed", "ActiveRecord"]
+style = { fg = "blue", bold = true }
+
+[[keywords]]
+words = ["SELECT", "INSERT", "UPDATE", "DELETE", "TRANSACTION"]
+style = { fg = "magenta" }
+
+[[keywords]]
+words = ["ROLLBACK", "ERROR", "FATAL", "500", "404", "422"]
+style = { fg = "red", bold = true }
+
+# Custom regex with one capture group (e.g., highlight controller#action)
+[[regexes]]
+regex = 'Processing by ([A-Za-z0-9:]+#[a-z_]+)'
+style = { fg = "yellow", underline = true }
