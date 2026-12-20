@@ -9,6 +9,14 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Step over existing semicolon in insert mode
+vim.keymap.set("i", ";", function()
+  local col = vim.fn.col(".")
+  local next_char = vim.fn.getline("."):sub(col, col)
+  return next_char == ";" and "<Right>" or ";"
+end, { expr = true, desc = "Overtype existing semicolon" })
+
+
 -- 1. Set filetype for .js.erb
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
   pattern = '*.js.erb',
